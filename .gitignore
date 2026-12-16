@@ -20,4 +20,4 @@ task-definition*.json
 credentials.csv
 .DS_Store
 
-loadtest/results/
+**/loadtest/results/

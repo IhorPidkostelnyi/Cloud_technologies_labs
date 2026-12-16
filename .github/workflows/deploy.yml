@@ -49,7 +49,7 @@ jobs:
           if aws ecr describe-images --repository-name "$ECR_REPOSITORY" --image-ids "imageTag=$GITHUB_SHA" >/dev/null 2>&1; then
             echo "Image for this commit already exists."
           else
-            docker build --platform linux/amd64 --build-arg "APP_REVISION=$GITHUB_SHA" -t "$IMAGE" ./app
+            docker build --platform linux/amd64 --build-arg "APP_REVISION=$GITHUB_SHA" -t "$IMAGE" ./lab1-2/app
             docker push "$IMAGE"
           fi
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"

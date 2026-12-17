@@ -31,18 +31,18 @@ flowchart LR
 
 | Пункт | Реалізація | Пояснення |
 |---|---|---|
-| 1. Емулятор (3 б.) | [emulator.py](emulator/emulator.py), [Dockerfile](emulator/Dockerfile) | [Запуск](emulator/README.md) |
-| 2. Приймання (2 б.) | [ingest.py](functions/ingest.py), [contract.py](functions/contract.py), [api.tf](terraform/api.tf) | [INGEST.md](docs/INGEST.md) |
-| 3. Обробка (3 б.) | [worker.py](functions/worker.py), [functions.tf](terraform/functions.tf) | [PROCESSING.md](docs/PROCESSING.md) |
-| 4. PostgreSQL та історія (2 б.) | [schema.sql](functions/schema.sql), [database.py](functions/database.py), [history.py](functions/history.py), [database.tf](terraform/database.tf) | [DATA.md](docs/DATA.md) |
-| 5. DLQ (1 б.) | [storage.tf](terraform/storage.tf), [functions.tf](terraform/functions.tf) | [DLQ.md](docs/DLQ.md) |
-| 6. DynamoDB (2 б.) | [raw_store.py](functions/raw_store.py), [storage.tf](terraform/storage.tf) | [NOSQL.md](docs/NOSQL.md) |
+| 1. Емулятор | [emulator.py](emulator/emulator.py), [Dockerfile](emulator/Dockerfile) | [Запуск](emulator/README.md) |
+| 2. Приймання | [ingest.py](functions/ingest.py), [contract.py](functions/contract.py), [api.tf](terraform/api.tf) | [INGEST.md](docs/INGEST.md) |
+| 3. Обробка | [worker.py](functions/worker.py), [functions.tf](terraform/functions.tf) | [PROCESSING.md](docs/PROCESSING.md) |
+| 4. PostgreSQL та історія | [schema.sql](functions/schema.sql), [database.py](functions/database.py), [history.py](functions/history.py), [database.tf](terraform/database.tf) | [DATA.md](docs/DATA.md) |
+| 5. DLQ | [storage.tf](terraform/storage.tf), [functions.tf](terraform/functions.tf) | [DLQ.md](docs/DLQ.md) |
+| 6. DynamoDB | [raw_store.py](functions/raw_store.py), [storage.tf](terraform/storage.tf) | [NOSQL.md](docs/NOSQL.md) |
 
-`emulator/` містить клієнт і Dockerfile. `functions/` містить код Lambda та схему PostgreSQL. `terraform/` керує ресурсами й станом Lab 3. `docs/` містить документацію та [докази](docs/public/README.md).
+`emulator/` містить клієнт і Dockerfile. `functions/` містить код Lambda та схему PostgreSQL. `terraform/` керує ресурсами й станом Lab 3. `docs/` містить документацію та [скриншоти](docs/public/README.md).
 
 ## Розгортання та запуск
 
-Команди PowerShell для збирання Lambda, розгортання Terraform, створення таблиці, запуску емулятора та перевірки всіх завдань: **[DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+Команди PowerShell охоплюють збирання пакета Lambda, розгортання через Terraform, створення таблиці, запуск емулятора й перевірку конвеєра. [Інструкція з розгортання](docs/DEPLOYMENT.md).
 
 [Запуск емулятора](emulator/README.md) | [Вартість стенда](docs/PRICE.md).
 

@@ -17,7 +17,7 @@ $local = Join-Path ([IO.Path]::GetTempPath()) 'cloudlab3'
 New-Item -ItemType Directory -Force -Path $local | Out-Null
 ```
 
-Якщо профіль ще не налаштований, виконайте `aws configure --profile cloud-lab-admin`. Для SSO використовуйте `aws configure sso` та `aws sso login --profile cloud-lab-admin`. Звірте account ID зі своїм акаунтом і перевірте бюджет зі сповіщенням з лабораторної 1. [Вартість ресурсів](PRICE.md).
+Якщо профіль ще не налаштований, виконайте `aws configure --profile cloud-lab-admin`. Для SSO використовуйте `aws configure sso` та `aws sso login --profile cloud-lab-admin`. Перевірте, що AWS CLI використовує потрібний акаунт, а в AWS Budgets налаштовано бюджет зі сповіщеннями. [Вартість ресурсів](PRICE.md).
 
 ## 2. Збирання пакета Lambda
 
@@ -67,7 +67,7 @@ $headers = @{ 'x-api-key' = $env:API_KEY }
 aws lambda get-account-settings --query AccountLimit.ConcurrentExecutions --output text
 ```
 
-У навчальному акаунті квота становить 10 одночасних Lambda. Перед навантаженням прогрійте кілька середовищ приймача чотирма запитами:
+Команда `aws lambda get-account-settings` показує квоту одночасних виконань Lambda для поточного акаунта. Під час перевірки стенда квота становила 10. Перед навантаженням прогрійте приймач чотирма запитами.
 
 ```powershell
 $preflight = 'preflight-' + [Guid]::NewGuid().ToString('N').Substring(0,8)
@@ -174,7 +174,7 @@ $found | Select-Object MessageId,Body | ConvertTo-Json -Depth 6
 
 Очікуються `attempt=1`, `attempt=2`, `attempt=3` та тіло з 125%. Одне читання може повернути менше 10 повідомлень і не містити потрібного ID, тому команда повторює опитування. Читання не видаляє повідомлення, а тимчасово приховує його на 30 с. За потреби повторіть опитування пізніше. [Зафіксований результат перевірки](DLQ.md#результат-перевірки).
 
-## 7. Видалення після захисту
+## 7. Видалення ресурсів
 
 ```powershell
 terraform -chdir=terraform plan -destroy

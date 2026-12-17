@@ -21,14 +21,14 @@
 $env:API_BASE_URL = terraform -chdir=terraform output -raw api_base_url
 $env:API_KEY = terraform -chdir=terraform output -raw api_key
 $env:MAX_IN_FLIGHT_PER_SENSOR = '8'
-python -u .\emulator\emulator.py --duration 300 --sensor-prefix defense
+python -u .\emulator\emulator.py --duration 300 --sensor-prefix demo
 ```
 
 Запуск у Docker:
 
 ```powershell
 docker build -t cloudlab3-emulator:local .\emulator
-docker run --rm -e API_BASE_URL -e API_KEY -e MAX_IN_FLIGHT_PER_SENSOR cloudlab3-emulator:local --duration 300 --sensor-prefix defense
+docker run --rm -e API_BASE_URL -e API_KEY -e MAX_IN_FLIGHT_PER_SENSOR cloudlab3-emulator:local --duration 300 --sensor-prefix demo
 ```
 
 Після 300 секунд перевірте підсумкові лічильники. Для дострокової зупинки натисніть Ctrl+C.
@@ -51,7 +51,7 @@ final light       sent=3334   errors=0    retries=0    failed=0    skipped=0    
 | `run-f108bb11-humidity` | 3530 | 3530 | 3530 |
 | `run-f108bb11-light` | 3334 | 3334 | 3334 |
 
-Основна черга мала 0 доступних повідомлень і 0 у роботі. Прогрів потрібен перед демонстрацією: під час окремого запуску одразу після простою були тимчасові 503.
+Основна черга мала 0 доступних повідомлень і 0 у роботі. Перед навантажувальним запуском прогрійте приймач. Під час запуску одразу після простою API тимчасово повертав `503`.
 
 ## Локальна перевірка
 
